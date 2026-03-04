@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コモドキッチン予約リクエスト</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #444;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #3d3d3d;
+            color: white;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            background-color: #ff6b81;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            color: #777;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Komodo Kitchen</h1>
+    <p class="subtitle">SNS限定予約リクエスト</p>
+    
+    <form action="https://script.google.com/macros/s/AKfycbwxsAkqSMOjxP9NTgSN-ddX5aDMA2YvEeyS5UouZ0bgMpSjRgH8GF9ZX7vyNQnR8J84/exec" method="POST">
+        
+        <div class="form-group">
+            <label>お名前</label>
+            <input type="text" name="name" placeholder="例：白木 綾斗" required>
+        </div>
+
+        <div class="form-group">
+            <label>ご来店希望日時</label>
+            <input type="datetime-local" name="datetime" required>
+        </div>
+
+        <div class="form-group">
+            <label>人数</label>
+            <select name="count">
+                <option value="1">1名</option>
+                <option value="2">2名</option>
+                <option value="3">3名</option>
+                <option value="4">4名</option>
+                <option value="5名以上">5名以上（要相談）</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>予約タイプ</label>
+            <select name="type">
+                <option value="通常予約">通常予約</option>
+                <option value="SNS限定特典希望">SNS限定特典希望（アイス付）</option>
+                <option value="記念日・サプライズ">記念日・サプライズ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>備考・ご要望</label>
+            <textarea name="message" rows="3" placeholder="アレルギーなどあればご記入ください"></textarea>
+        </div>
+
+        <button type="submit">予約をリクエストする</button>
+    </form>
+    
+    <p class="footer-note">※送信後、店長または担当者より確定のDMを差し上げます。</p>
+</div>
+
+</body>
+</html>
